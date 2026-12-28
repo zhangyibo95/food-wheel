@@ -1,13 +1,21 @@
 const $ = selector => document.querySelector(selector)
 const canvas = $('canvas'), ctx = canvas.getContext('2d')
 const input = $('input'), spin = $('#spin'), dialog = $('dialog')
-const key = 'food-wheel.menu.v1'
+const key = 'food-wheel.menu.v2'
+const newDish = '捆粄'
 const palette = ['#ffab83','#ffdb65','#8de1c2','#ffb9cb','#9dd8ff','#cbb7ff','#bcdf83']
-let menu = ['猪脚饭','沙县','蒙自源','金嘉家']
+let menu = ['猪脚饭','沙县','蒙自源','金嘉家',newDish]
 let editing = -1, busy = false, angle = 0, saved = true
 try {
-  const data = JSON.parse(localStorage.getItem(key))
-  if (Array.isArray(data) && data.length && data.every(x => typeof x === 'string' && x.trim())) menu = data
+  const current = localStorage.getItem(key)
+  const data = JSON.parse(current ?? localStorage.getItem('food-wheel.menu.v1'))
+  if (Array.isArray(data) && data.length && data.every(x => typeof x === 'string' && x.trim())) {
+    menu = data
+    if (current === null) {
+      if (!menu.some(name => name.trim() === newDish)) menu.push(newDish)
+      localStorage.setItem(key, JSON.stringify(menu))
+    }
+  }
 } catch { saved = false }
 
 function color(i) {
