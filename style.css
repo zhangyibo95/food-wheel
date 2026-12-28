@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{--ink:#24241f;--mint:#86e3c2;--border:3px solid var(--ink);color:var(--ink);font-family:"Microsoft YaHei",sans-serif}
+body{margin:0;background-color:#fffaed;background-image:linear-gradient(#dfc99638 1px,transparent 1px),linear-gradient(90deg,#dfc99638 1px,transparent 1px);background-size:32px 32px;min-height:100svh;padding:clamp(32px,6vh,80px) 16px}
+header{text-align:center;margin-bottom:60px}
+h1{display:inline-block;position:relative;font-size:clamp(36px,5vw,60px);margin:0;letter-spacing:1px;font-weight:1000;transform:rotate(-2deg) translateX(.2em);-webkit-text-stroke:.035em}
+h1 span{background:linear-gradient(transparent 68%,#ffda55 68% 94%,transparent 94%)}
+h1:before,h1:after{content:"";position:absolute;top:20%;left:-.85em;width:.65em;height:.7em;background:var(--ink);clip-path:polygon(0 0,43% 37%,55% 28%,15% 0,0 0,0 54%,64% 65%,64% 53%,0 41%,0 54%,0 100%,74% 91%,72% 78%,0 90%)}
+h1:after{left:auto;right:-.36em;transform:scaleX(-1)}
+header p{margin:14px 0 0;color:#716a5a;font-size:16px}
+main{display:grid;grid-template-columns:minmax(340px,470px) minmax(350px,400px);align-items:center;justify-content:center;gap:clamp(35px,7vw,110px)}
+.game{display:grid;justify-items:center;gap:30px}
+.wheel,.panel,dialog{background:#fffef8;border:var(--border);box-shadow:5px 6px var(--ink)}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;padding:3%;border-width:4px}
+canvas{width:100%;display:block;border-radius:50%}
+svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.pin,.hub{position:absolute;stroke-width:3.5}
+.pin{width:11%;top:-5%;filter:drop-shadow(1px 2px #24241f)}
+.hub{width:17%;aspect-ratio:1;display:grid;place-items:center;background:white;border:var(--border);border-radius:50%;box-shadow:2px 3px}
+.hub svg{width:62%;stroke-width:4}
+button,input{font:inherit;color:inherit;border-radius:12px}
+button{cursor:pointer;background:none;border:0;font-weight:bold;transition:transform .15s}
+button:enabled:hover{transform:translateY(-2px)}
+button:enabled:active{transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.55}
+#spin{width:74%;background:var(--ink);border-radius:40px;color:white;display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px;letter-spacing:2px;padding:16px}
+#spin svg{color:var(--ink);transform:rotate(-15deg);width:29px}
+.panel{padding:26px 28px;border-radius:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0;font-size:23px}
+h2 svg{width:31px;fill:#ffdc61}
+small{margin-left:auto;font-size:14px;background:#ffdf70;border:2px solid;border-radius:24px;padding:3px 12px}
+ul{list-style:none;padding:0;margin:20px 0;max-height:348px;overflow:auto;border-top:2px dashed #dbd7c9}
+li{display:flex;align-items:center;min-height:58px;border-bottom:1px dashed #dbd7c9;gap:5px}
+li b{flex:1;overflow-wrap:anywhere;font-size:17px;padding:10px 0}
+i{width:18px;height:18px;border-radius:50%;border:2px solid;margin-right:8px}
+li button{display:grid;place-items:center;width:34px;height:36px;color:#736f65}
+li button:hover{background:#fff0d4;color:var(--ink)}
+li svg{width:19px;stroke-width:1.8}
+form{display:flex;gap:10px}
+input{min-width:0;width:100%;padding:12px;border:2px solid #cfcabe;background:white}
+input:focus{outline:2px solid #58caa7}
+#save,dialog button{white-space:nowrap;padding:10px 14px;background:var(--mint);border:2px solid;box-shadow:2px 2px}
+#cancel{margin-top:12px}
+#status{color:#746f62;text-align:center;font-size:13px;margin:20px 0 0}
+dialog{border-radius:24px;text-align:center;width:min(360px,90vw);padding:32px 10px}
+dialog::backdrop{background:#211b1259}
+#winner{display:block;overflow-wrap:anywhere;font-size:34px;margin:14px 0 26px}
+dialog button{margin:0 6px}
+#again{background:white}
+.confetti{position:fixed;pointer-events:none;top:-20px;width:10px;height:16px;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:760px){
+ main{grid-template-columns:min(100%,420px);gap:36px}
+ header{margin-bottom:44px}
+ .panel{padding:20px}
+ .game{gap:24px}
+ #spin{font-size:19px;padding:13px}
+ header p{font-size:14px}
+}

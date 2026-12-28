@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>今天吃什么？</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>今天吃<span>什么</span>？</h1>
+    <p>选择困难？转一下，今天就吃它！</p>
+  </header>
+  <main>
+    <section class="game" aria-label="美食转盘">
+      <div class="wheel">
+        <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+        <svg class="pin" viewBox="0 0 48 60" aria-hidden="true">
+          <path d="M5 28A20 20 0 1 1 43 28L27 55Q24 60 21 55Z" fill="#ff6553"/>
+          <circle cx="24" cy="21" r="7" fill="white"/>
+        </svg>
+        <div class="hub"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 6v12q0 7 7 7t7-7V6M15 6v36M35 23v19"/>
+          <ellipse cx="35" cy="15" rx="6" ry="10" fill="currentColor"/>
+        </svg></div>
+      </div>
+      <button id="spin"><svg viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="5" fill="#ffdc61" stroke="none"/>
+        <path d="M9 9h.1M19 9h.1M14 14h.1M9 19h.1M19 19h.1" stroke-width="4"/>
+      </svg><span>开始转动</span></button>
+    </section>
+    <section class="panel">
+      <h2><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 15h22M5 15a9 9 0 0 1 18 0M14 6V3M12 3h4M3 20h22l-4 4H7Z"/></svg>我的菜单<small></small></h2>
+      <ul></ul>
+      <form>
+        <input aria-label="美食名称" placeholder="输入想吃的美食" maxlength="32" required autocomplete="off">
+        <button id="save">＋ 添加</button>
+      </form>
+      <button id="cancel" hidden>取消编辑</button>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <dialog aria-labelledby="winner">
+    <div>今天就吃</div><h2 id="winner"></h2>
+    <button id="again">再转一次</button><button id="done">就它了！</button>
+  </dialog>
+</body>
+</html>
